@@ -20,7 +20,8 @@
     var known = function (o) { return o && (o.ref || o.utm_source || o.referrer); };
     var stale = old && old.at && (Date.now() - Date.parse(old.at) > 90 * 864e5);
     // Keep the first touch; replace it only when it's older than 90 days, or it was a plain direct
-    // visit and this one says where the visitor came from.
-    if (!old || stale || (!known(old) && known(now))) localStorage.setItem('bz_ft', JSON.stringify(now));
+    // visit and this one says where the visitor came from, or this visit carries a creator's
+    // referral code (?ref=) and the saved one has none, so the referring creator gets the credit.
+    if (!old || stale || (!known(old) && known(now)) || (now.ref && !old.ref)) localStorage.setItem('bz_ft', JSON.stringify(now));
   } catch (e) {}
 })();
