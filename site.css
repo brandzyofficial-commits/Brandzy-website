@@ -104,3 +104,9 @@
 .bz-badge { max-width: none; } .bz-badge b, .bz-badge span { white-space: nowrap; }
 @media (max-width: 600px) { .bz-badge { padding: 9px 10px; gap: 8px; } .bz-badge b { font-size: 13px; } .bz-badge span { font-size: 11px; } }
 @media (max-width: 360px) { .bz-badge span { font-size: 10px; letter-spacing: -.01em; } }
+
+/* Google Play badge (footer and end call to action) */
+.bz-play { display: inline-block; margin: 6px 0 0 -10px; line-height: 0; }
+.bz-play img { width: 180px; height: auto; }
+.bz-get-app { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin-top: 12px; }
+.bz-get-app span { font-size: 13px; color: var(--bz-dim); }
