@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5C2B6BQRZX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5C2B6BQRZX');
+</script>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your partner stats | Brandzy</title>
+<meta name="description" content="Your Brandzy Partner Program sign-ups, paying creators and earnings." />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="canonical" href="https://brandzy.app/partners-stats" />
+<meta property="og:site_name" content="Brandzy" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Your partner stats | Brandzy" />
+<meta property="og:description" content="Your Brandzy Partner Program sign-ups, paying creators and earnings." />
+<meta property="og:url" content="https://brandzy.app/partners-stats" />
+<meta property="og:image" content="https://brandzy.app/og-image.png" />
+<meta property="og:locale" content="en_IN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FF5B37" />
+<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/compare.css" />
+<link rel="stylesheet" href="/tools/tools.css" />
+<link rel="stylesheet" href="/site.css" />
+<style>
+main.pp { max-width: 1120px; }
+main.pp h1 em { font-style: normal; color: var(--brand-dark); }
+main.pp .lede { max-width: 760px; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 8px; }
+.step { background: #f8fafc; border-radius: 18px; padding: 22px; }
+.step .ic { font-size: 22px; }
+.step h3 { font-size: 18px; margin: 10px 0 6px; }
+.step p { font-size: 14.5px; color: var(--text-dim); margin: 0; }
+.earn { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 8px; }
+.earn div { border: 1px solid #ffd0c2; border-radius: 20px; padding: 20px; background: #fff; }
+.earn b { display: block; font-size: 28px; letter-spacing: -.02em; }
+.earn span { font-size: 14px; color: var(--text-dim); }
+.apply { max-width: 720px; }
+.apply .ok { display: none; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+.apply .err { color: #b91c1c; font-size: 14px; margin-top: 8px; min-height: 1em; }
+.terms li { margin: 0 0 8px 18px; color: var(--text-dim); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 20px 0; }
+.stats div { background: #f8fafc; border-radius: 18px; padding: 20px; }
+.stats b { display: block; font-size: 30px; letter-spacing: -.02em; }
+.stats span { font-size: 14px; color: var(--text-dim); }
+@media (max-width: 760px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<script src="/ft.js" defer></script>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="logo" href="/"><img src="/assets/logo-mark.png" alt="Brandzy logo" />Brandzy</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="/tools/">Free tools</a>
+      <a class="hide-sm" href="/pricing">Pricing</a>
+      <a class="btn" href="/app/?signup">Start free trial</a>
+    </div>
+  </nav>
+</header>
+
+<main class="tool pp">
+  <div class="crumbs"><a href="/">Brandzy</a> › <a href="/partners">Partner Program</a> › Your stats</div>
+  <h1 id="h">Your partner stats</h1>
+  <p class="lede" id="lede">Loading…</p>
+  <div class="stats" id="stats" hidden>
+    <div><b id="s_signups">0</b><span>sign-ups through your link</span></div>
+    <div><b id="s_paying">0</b><span>creators who have paid</span></div>
+    <div><b id="s_earned">₹0</b><span>earned so far</span></div>
+    <div><b id="s_paid">₹0</b><span>paid out to you</span></div>
+  </div>
+  <p class="meta" id="link" hidden></p>
+  <p class="meta">Earnings count every payment in a creator's first 12 months. Payments are paid out monthly once they're past the 14-day refund window. Questions: <a href="mailto:info@brandzy.app">info@brandzy.app</a></p>
+</main>
+
+<!--bz-footer-->
+<section class="bz-feat" aria-label="Featured on">
+  <div class="bz-feat-in"><h3>Featured on</h3><div class="bz-feat-row"><a class="img" href="https://startupfa.me/s/brandzy?utm_source=brandzy.app" target="_blank" rel="noopener"><img src="https://startupfa.me/badges/featured-badge.webp" alt="Brandzy - Featured on Startup Fame" loading="lazy" /></a><a class="img" href="https://tinylaunch.com" target="_blank" rel="noopener"><img src="https://tinylaunch.com/tinylaunch_badge_launching_soon.svg" alt="TinyLaunch Badge" loading="lazy" /></a><a class="img" href="https://www.verifiedtools.info/tools/brandzy" target="_blank" rel="noopener"><img src="https://www.verifiedtools.info/badge.svg" alt="Brandzy on Verified Tools — AI &amp; SaaS tools directory" loading="lazy" /></a><a class="img" href="https://www.codehype.ai/product/brandzy?utm_source=codehype_badge" target="_blank" rel="noopener"><img src="https://www.codehype.ai/badges/brandzy.svg?variant=find-us&amp;v=20" alt="Featured on CodeHype" loading="lazy" /></a><a class="img" href="https://fazier.com/launches/brandzy.app" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&amp;theme=light" alt="Fazier badge" loading="lazy" /></a></div></div>
+</section>
+<footer class="bz-foot">
+  <div class="bz-foot-in">
+    <div class="bz-foot-brand">
+      <a class="bz-logo" href="/"><img src="/assets/logo-mark.png" alt="Brandzy logo" />Brandzy</a>
+      <p>Brandzy is the all-in-one creator platform for India: store with UPI checkout, Instagram Auto DM, live media kit, brand deals and invoices behind one link.</p>
+      <div class="bz-badge"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bzgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0866ff"/><stop offset="1" stop-color="#34a853"/></linearGradient></defs><circle cx="12" cy="12" r="11" fill="url(#bzgm)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Verified by Google and Meta</b><span>Built on the official YouTube and Meta APIs</span></div></div>
+      <a class="bz-play" href="https://play.google.com/store/apps/details?id=com.brandzy.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter_badge" target="_blank" rel="noopener"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get Brandzy on Google Play" width="180" height="70" loading="lazy" /></a>
+      <div class="bz-contact"><a href="mailto:info@brandzy.app">info@brandzy.app</a><br /><a href="tel:+916300967265">+91 63009 67265</a></div>
+    </div>
+    <div class="bz-cols">
+      <div class="bz-col"><h4>Features</h4><a href="/features/link-in-bio-store">Link-in-bio store</a><a href="/features/instagram-auto-dm">Instagram Auto DM</a><a href="/features/media-kit">Live media kit</a><a href="/features/brand-deal-manager">Brand deal manager</a><a href="/features/invoicing">Invoicing</a><a href="/features/">All features</a></div>
+      <div class="bz-col"><h4>Product</h4><a href="/pricing">Pricing</a><a href="/tools/">Free tools</a><a href="/reel-rewards">Reel rewards</a><a href="/partners">Partner Program</a><a href="https://play.google.com/store/apps/details?id=com.brandzy.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dfooter" target="_blank" rel="noopener">Android app</a><a href="/iphone">Brandzy for iPhone</a><a href="/app/">Log in</a></div>
+      <div class="bz-col"><h4>Free tools</h4><a href="/tools/brand-deal-rate-calculator">Brand deal rate calculator</a><a href="/tools/influencer-invoice-generator">Invoice generator (GST)</a><a href="/tools/media-kit-maker">Media kit maker</a><a href="/tools/upi-qr-code-generator">UPI QR code generator</a><a href="/tools/engagement-rate-calculator">Engagement rate calculator</a><a href="/tools/">All free tools</a></div>
+      <div class="bz-col"><h4>Compare</h4><a href="/linktree-alternative">Linktree alternative</a><a href="/stan-store-alternative">Stan Store alternative</a><a href="/linktree-vs-stan-store">Linktree vs Stan Store vs Brandzy</a><a href="/topmate-alternative">Topmate alternative</a><a href="/cosmofeed-alternative">Cosmofeed alternative</a><a href="/instamojo-alternative">Instamojo alternative</a><a href="/manychat-alternative">ManyChat alternative</a><a href="/beacons-alternative">Beacons alternative</a><a href="/superprofile-alternative">SuperProfile alternative</a><a href="/link-in-bio-tools-india">Best link-in-bio tools in India</a></div>
+      <div class="bz-col"><h4>Learn</h4><a href="/influencer-media-kit">How to make a media kit</a><a href="/influencer-invoice-india">How to invoice brands with GST</a><a href="/tools/engagement-rate-calculator">What is a good engagement rate?</a><a href="/tools/brand-deal-rate-calculator">How much to charge for a reel?</a><a href="/tools/instagram-bio-checker">What makes a good Instagram bio?</a><a href="/guides/how-to-add-link-in-instagram-bio">How to add a link in your Instagram bio</a><a href="/guides/how-to-make-money-on-instagram-india">How to make money on Instagram</a><a href="/guides/instagram-dm-automation-tools-india">Instagram DM automation tools</a><a href="/guides/sell-digital-products-india">Selling digital products in India</a><a href="/guides/">All guides</a></div>
+      <div class="bz-col"><h4>Company</h4><a href="/docs/">Help centre</a><a href="/contact">Contact</a><a href="/reel-rewards#terms">Reel reward terms</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms</a><a href="/refund-policy">Refund and cancellation</a><a href="/shipping-delivery">Shipping and delivery</a><a href="/data-deletion">Data deletion</a><a href="/child-safety">Child safety</a></div>
+      <div class="bz-col"><h4>Follow us</h4><a href="https://www.instagram.com/brandzyoff/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/brandzyofficial" target="_blank" rel="noopener">X (Twitter)</a><a href="mailto:info@brandzy.app">Email us</a></div>
+    </div>
+  </div>
+  <div class="bz-foot-bottom"><span>© 2026 Brandzy · Tharun Tech Solutions, Hanamkonda, Warangal, Telangana</span><span>Made in India for creators</span></div>
+</footer>
+<div id="bz-appbar" hidden>
+  <img src="/favicon.png" alt="Brandzy app icon" width="36" height="36" />
+  <div class="bz-appbar-t"><b>Brandzy for Android</b><span>Free trial &middot; 0% commission</span></div>
+  <a id="bz-appbar-go" href="/get?utm_source=website&amp;utm_medium=app_bar">Get the app</a>
+  <button type="button" id="bz-appbar-x" aria-label="Close">&times;</button>
+</div>
+<style>
+#bz-appbar{position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;
+  background:#fff;color:#0f172a;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 30px rgba(15,23,42,.18);
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+#bz-appbar[hidden]{display:none}
+#bz-appbar img{border-radius:9px;flex:none}
+.bz-appbar-t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.bz-appbar-t b{font-size:14px}.bz-appbar-t span{font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bz-appbar-go{flex:none;background:#ff5a1f;color:#fff;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px;text-decoration:none}
+#bz-appbar-x{flex:none;background:none;border:0;font-size:22px;line-height:1;color:#94a3b8;padding:4px 6px;cursor:pointer}
+</style>
+<script>
+(function () {
+  var KEY = 'bz-appbar-closed';
+  if (!/Android/i.test(navigator.userAgent || '')) return;
+  if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+  try { var t = +localStorage.getItem(KEY); if (t && Date.now() - t < 14 * 864e5) return; } catch (e) {}
+  var bar = document.getElementById('bz-appbar'); if (!bar) return;
+  var page = (location.pathname.replace(/\.html$/, '').replace(/^\/|\/$/g, '') || 'home').slice(0, 60);
+  document.getElementById('bz-appbar-go').href += '&utm_content=' + encodeURIComponent(page);
+  document.getElementById('bz-appbar-x').onclick = function () {
+    bar.hidden = true; try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+  };
+  bar.hidden = false;
+})();
+</script>
+<!--/bz-footer-->
+<script>
+(function () {
+  var URL_ = 'https://onypzbtzzilpxhleikgd.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9ueXB6YnR6emlscHhobGVpa2dkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODMzODYsImV4cCI6MjEwNTY1OTM4Nn0.BCmsjCa6qH7tjVMcPQx8Z-vZjFEznCmy5gMmQRWs9dI';
+  var q = new URLSearchParams(location.search), code = q.get('code') || '', key = q.get('key') || '';
+  var lede = document.getElementById('lede');
+  var money = function (o) {
+    o = o || {}; var parts = [];
+    if (o.INR) parts.push('₹' + Number(o.INR).toLocaleString('en-IN', { maximumFractionDigits: 2 }));
+    if (o.USD) parts.push('US$' + Number(o.USD).toFixed(2));
+    return parts.length ? parts.join(' + ') : '₹0';
+  };
+  if (!code || !key) { lede.textContent = 'Open this page from the stats link in your partner email.'; return; }
+  fetch(URL_ + '/rest/v1/rpc/affiliate_stats', { method: 'POST',
+    headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_code: code, p_key: key }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.code) { lede.textContent = 'This stats link isn\'t valid. Check the link in your partner email.'; return; }
+      document.getElementById('h').textContent = 'Hi ' + d.name + ', here are your stats';
+      lede.textContent = 'You earn ' + d.commission_pct + '% of every payment for ' + d.months + ' months from each creator you refer.';
+      document.getElementById('s_signups').textContent = d.signups;
+      document.getElementById('s_paying').textContent = d.paying;
+      document.getElementById('s_earned').textContent = money(d.earned);
+      document.getElementById('s_paid').textContent = money(d.paid);
+      document.getElementById('stats').hidden = false;
+      var l = document.getElementById('link'); l.hidden = false;
+      l.innerHTML = 'Your link: <b>brandzy.app/?ref=' + d.code + '</b>';
+    })
+    .catch(function () { lede.textContent = 'Couldn\'t load your stats right now. Please try again later.'; });
+})();
+</script>
+</body>
+</html>
