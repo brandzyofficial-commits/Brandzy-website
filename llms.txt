@@ -15,9 +15,10 @@ Brandzy is managed by Tharun Tech Solutions, a sole proprietorship based in Hana
 - Creator storefront with 17 product categories: digital downloads, e-books and guides, online courses, templates, presets and filters, music and audio, art and wallpapers, bundles, 1:1 coaching calls, consultations, workshops and webinars, memberships and communities, services, physical products and merch, affiliate links, and other. Built-in UPI checkout pays the creator directly; orders land in the dashboard.
 - 1:1 call bookings: buyers pick a slot, the booking lands in the creator's Google Calendar with a Google Meet link.
 - Monthly memberships, store themes (the store in the creator's own colours or a preset theme) and store analytics (visits, clicks, sales).
-- Instagram post and story templates: 10 designs (launch, tips, quote, free guide, sale, testimonial and more) in 1:1, 4:5 and 9:16, in the store's colours, saved as 1080px images.
+- Instagram post and story templates: 10 designs (launch, tips, quote, free guide, sale, testimonial and more) in 1:1, 4:5 and 9:16, in the store's colours, saved as 1080px images; plus a carousel maker (5, 7 or 10 slides at 1080×1350 in the store's colours, saved as images).
 - Course builder and email list on every plan; email broadcasts and email automations (welcome series, after-purchase follow-ups) on Pro.
 - Instagram Auto DM: sends a creator's link by DM when someone comments or messages a keyword (10 active rules on Growth, unlimited on Pro; any rule can be followers only).
+- Instagram Inbox: everyone who comments an Auto DM keyword or DMs the creator appears in one list with their conversation, sorted into New, Talking, Bought and Not now, with unread counts and private notes. Replies can be sent from Brandzy within Instagram's 24-hour window. Messages are kept for 90 days.
 - Verified stats on Pro: YouTube and Instagram numbers sync daily and show a "Verified" badge on the media kit.
 - Works in any web browser on phone or desktop. The Android app is on Google Play (https://play.google.com/store/apps/details?id=com.brandzy.app, same account and plan); on iPhone, Brandzy for iPhone installs from Safari in about 10 seconds with no App Store download (https://brandzy.app/iphone). A native App Store version is on the way.
 
@@ -45,6 +46,7 @@ Brandzy is a Stan Store alternative for creators in India. Stan Store, Linktree 
 - [All features](https://brandzy.app/features/)
 - [Link-in-bio store with UPI checkout](https://brandzy.app/features/link-in-bio-store)
 - [Instagram Auto DM](https://brandzy.app/features/instagram-auto-dm)
+- [Instagram Inbox and lead pipeline](https://brandzy.app/features/instagram-inbox)
 - [Live media kit](https://brandzy.app/features/media-kit)
 - [Brand deal manager and CRM](https://brandzy.app/features/brand-deal-manager)
 - [Invoicing for brand deals](https://brandzy.app/features/invoicing)
@@ -52,7 +54,7 @@ Brandzy is a Stan Store alternative for creators in India. Stan Store, Linktree 
 - [Paid 1:1 call bookings](https://brandzy.app/features/bookings)
 - [Email list, broadcasts and automations](https://brandzy.app/features/email-marketing)
 - [Affiliate picks and collections](https://brandzy.app/features/affiliate-picks)
-- [Instagram post and story templates](https://brandzy.app/features/instagram-post-templates)
+- [Instagram post, story and carousel templates](https://brandzy.app/features/instagram-post-templates)
 
 ## Free tools (no sign-up, run in the browser)
 - [Free tools for creators](https://brandzy.app/tools/): all of Brandzy's free creator tools
