@@ -1,6 +1,6 @@
 # Brandzy
 
-> Brandzy is a web app for independent creators and influencers, built in India, that puts brand deals, invoices, a client CRM, deliverables, a live media kit and a creator storefront behind one shareable link. It is a flat monthly price, paid in packs of 1-12 months (once or on auto-renew), with a 7-day free trial and no commission on creator earnings.
+> Brandzy is a link in bio and Instagram Auto DM app for independent creators and influencers, built in India. One shareable link holds a creator storefront with UPI checkout, a live media kit and brand deal tools (deals, invoices, a client CRM and deliverables), and Instagram Auto DM sends that link by DM when someone comments or messages a keyword. It is a flat monthly price, paid in packs of 1-12 months (once or on auto-renew), with a 7-day free trial and no commission on creator earnings.
 
 Brandzy is managed by Tharun Tech Solutions, a sole proprietorship based in Hanamkonda, Warangal, Telangana, India. Contact: info@brandzy.app, +91 63009 67265.
 

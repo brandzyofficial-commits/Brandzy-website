@@ -101,6 +101,9 @@ async function creatorsSitemap() {
   }
   const urls = rows
     .filter((c) => c.username && USERNAME_RE.test(c.username) && !NOINDEX_USERNAMES.has(c.username.toLowerCase()))
+    // A page with no bio and no tagline is usually "thin" and served as noindex, so don't ask search
+    // engines to crawl it (a sitemap shouldn't list noindex pages). It returns once the creator adds a bio.
+    .filter((c) => (c.bio && c.bio.trim()) || (c.pitch_tagline && c.pitch_tagline.trim()))
     .map((c) => `  <url><loc>${SITE}/${xmlEscape(encodeURIComponent(c.username))}</loc><changefreq>weekly</changefreq></url>`)
     .join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
