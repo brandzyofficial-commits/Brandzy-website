@@ -95,15 +95,26 @@ async function fetchCreator(slug) {
 async function creatorsSitemap() {
   let rows = [];
   try {
-    rows = await rest("creators?select=username,bio,pitch_tagline&order=username.asc&limit=5000");
+    rows = await rest("creators?select=id,username,bio,pitch_tagline&order=username.asc&limit=5000");
   } catch (err) {
     return new Response("", { status: 503, headers: { "Retry-After": "300" } });
   }
+  // If either lookup fails, treat everyone as having content (list the page) rather than drop real pages.
+  const ids = async (path) => {
+    try { return new Set(((await rest(path)) || []).map((r) => r.creator_id)); } catch { return null; }
+  };
+  const [p, s] = await Promise.all([
+    ids("public_products?is_active=eq.true&select=creator_id&limit=20000"),
+    ids("social_stats?follower_count=gt.0&select=creator_id&limit=20000"),
+  ]);
+  const all = { has: () => true };
+  const withProducts = p || all;
+  const withStats = s || all;
   const urls = rows
     .filter((c) => c.username && USERNAME_RE.test(c.username) && !NOINDEX_USERNAMES.has(c.username.toLowerCase()))
-    // A page with no bio and no tagline is usually "thin" and served as noindex, so don't ask search
-    // engines to crawl it (a sitemap shouldn't list noindex pages). It returns once the creator adds a bio.
-    .filter((c) => (c.bio && c.bio.trim()) || (c.pitch_tagline && c.pitch_tagline.trim()))
+    // Same "thin" rule as renderPage: a page with no bio, tagline, products or stats is served as noindex,
+    // and a sitemap shouldn't list noindex pages. It comes back once the creator adds any of them.
+    .filter((c) => c.bio || c.pitch_tagline || withProducts.has(c.id) || withStats.has(c.id))
     .map((c) => `  <url><loc>${SITE}/${xmlEscape(encodeURIComponent(c.username))}</loc><changefreq>weekly</changefreq></url>`)
     .join("\n");
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
