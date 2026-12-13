@@ -55,7 +55,7 @@
   <div class="crumbs"><a href="/">Brandzy</a> › <a href="/tools/">Free tools</a> › Brand deal rate calculator</div>
   <h1>Brand deal rate calculator</h1>
   <p class="lede">How much to charge a brand for a reel, story or YouTube video, in rupees. Based on your real views, with every step shown.</p>
-  <p class="meta">Free, no sign-up. Updated 15 November 2026 by the Brandzy team.</p>
+  <p class="meta">Free, no sign-up. Updated 9 December 2026 by the Brandzy team.</p>
 <p class="private">🔒 Runs in your browser. Nothing you type is uploaded or saved by Brandzy.</p>
   <div class="tool-grid">
     <form class="panel no-print" id="f" onsubmit="return false">
@@ -117,6 +117,29 @@
     </div>
   </div>
 
+  <style>
+  .rc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 340px); gap: 22px; align-items: start; margin-top: 22px; }
+  .rc-grid canvas { width: 100%; height: auto; border-radius: 22px; box-shadow: 0 18px 50px rgba(0,0,0,.18); display: block; background: #FF5A1F; }
+  .rc-btns { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; } .rc-btns .btn { flex: 1; text-align: center; }
+  @media (max-width: 860px) { .rc-grid { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <div class="rc-grid no-print" id="rcard">
+    <div class="panel">
+      <h2>Share your rate card</h2>
+      <p class="muted">A 1080×1920 story card with your rates, made from the numbers above. It's drawn in your browser; nothing is uploaded.</p>
+      <div class="field"><label for="handle">Your Instagram handle</label><input id="handle" name="handle" maxlength="30" placeholder="@yourname" /></div>
+      <p class="muted">Post it to your story with a link sticker to your media kit, so brands can book you straight away. Tag <b>@brandzyoff</b> and we may reshare it.</p>
+      <p class="muted">Want brands to see live rates and stats instead of a screenshot? <a href="/influencer-media-kit">Make a live media kit on Brandzy</a>.</p>
+    </div>
+    <div>
+      <canvas id="cv" width="1080" height="1920" aria-label="Your rate card story"></canvas>
+      <div class="rc-btns">
+        <button type="button" class="btn" id="dl">Download story card</button>
+        <button type="button" class="btn btn-ghost" id="sh" hidden>Share</button>
+      </div>
+    </div>
+  </div>
+
 <script>
 (function () {
   const { $, num, inr, roundNice, remember, track } = BT;
@@ -153,6 +176,72 @@
     return { quote, a, b, fmt };
   }
   f.addEventListener("input", calc); f.addEventListener("change", calc); calc();
+
+  // ---- Story card: the chosen format big, then the sister formats on the same platform. ----
+  const cv = $("#cv"), ctx = cv.getContext("2d"), hd = $("#handle");
+  const logo = new Image(); logo.src = "/assets/logo-mark.png";
+  try { hd.value = localStorage.getItem("bz_rate_handle") || ""; } catch (e) {}
+  const SISTERS = { reel: ["story", "post"], story: ["reel", "post"], post: ["reel", "story"], yti: ["ytd", "short"], ytd: ["yti", "short"], short: ["yti", "ytd"] };
+  const CARD = { reel: "Instagram Reel", story: "Instagram Story", post: "Post or carousel", yti: "YouTube integration", ytd: "YouTube dedicated video", short: "YouTube Short" };
+  // Same math as calc(), at a format's default rate per 1,000 views (the chosen one uses the creator's own rate).
+  function priceFor(fmt) {
+    const views = num($("#views").value); if (!views) return null;
+    const er = num($("#er").value), niche = parseFloat($("#niche").value);
+    const erM = !er ? 1 : er >= 6 ? 1.2 : er >= 3 ? 1.1 : er >= 1 ? 1 : 0.85;
+    const extra = parseFloat($("#usage").value) * ($("#excl").checked ? 1.25 : 1) * ($("#rush").checked ? 1.15 : 1);
+    const own = fmt === $("#fmt").value;
+    const lo = (own && num($("#cpmLo").value)) || CPM[fmt][0], hi = (own && num($("#cpmHi").value)) || CPM[fmt][1];
+    const a = roundNice(views / 1000 * lo * niche * erM * extra), b = roundNice(views / 1000 * hi * niche * erM * extra);
+    return roundNice(a + (b - a) * 0.7);
+  }
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  const F = (w, px) => w + " " + px + "px 'Plus Jakarta Sans', sans-serif";
+  function fit(text, max, size, weight) { let s = size; do { ctx.font = F(weight, s); s -= 4; } while (ctx.measureText(text).width > max && s > 24); }
+  function drawCard() {
+    const W = 1080, H = 1920, P = 90, fmt = $("#fmt").value;
+    let g = ctx.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, "#FF5A1F"); g.addColorStop(.55, "#FF8A4C"); g.addColorStop(1, "#FFC7A8");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#fff"; ctx.textBaseline = "alphabetic";
+    ctx.globalAlpha = .85; ctx.font = F("800", 36); ctx.fillText("MY RATE CARD", P, 250); ctx.globalAlpha = 1;
+    const h = hd.value.trim().replace(/^@?/, "@").replace(/[^@A-Za-z0-9_.]/g, "");
+    fit(h.length > 1 ? h : "@yourname", W - 2 * P, 64, "800"); ctx.fillText(h.length > 1 ? h : "@yourname", P, 340);
+    const main = priceFor(fmt);
+    fit(main ? inr(main) : "₹ —", W - 2 * P, 210, "800"); ctx.fillText(main ? inr(main) : "₹ —", P, 600);
+    ctx.font = F("700", 46); ctx.fillText("per " + CARD[fmt], P, 680);
+    let y = 780;
+    for (const s of SISTERS[fmt]) {
+      const v = priceFor(s);
+      ctx.fillStyle = "rgba(255,255,255,.2)"; rr(P, y, W - 2 * P, 130, 34); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = F("600", 42); ctx.fillText(CARD[s], P + 40, y + 80);
+      ctx.font = F("800", 48); const t = v ? inr(v) : "—"; ctx.fillText(t, W - P - 40 - ctx.measureText(t).width, y + 82);
+      y += 160;
+    }
+    const views = num($("#views").value);
+    ctx.globalAlpha = .85; ctx.font = F("600", 32);
+    ctx.fillText(views ? "Based on " + Number(views).toLocaleString("en-IN") + " average views. An estimate, not a fixed price." : "Enter your average views above.", P, y + 40);
+    ctx.globalAlpha = 1;
+    const fy = H - 230;
+    ctx.fillStyle = "#fff"; rr(P, fy, W - 2 * P, 150, 40); ctx.fill();
+    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, P + 30, fy + 33, 84, 84);
+    ctx.fillStyle = "#18181B"; ctx.font = F("800", 40); ctx.fillText("What should you charge?", P + 140, fy + 68);
+    ctx.fillStyle = "#FF5A1F"; ctx.font = F("700", 34); ctx.fillText("brandzy.app/rate", P + 140, fy + 116);
+  }
+  const redrawCard = () => { try { localStorage.setItem("bz_rate_handle", hd.value); } catch (e) {} drawCard(); };
+  f.addEventListener("input", drawCard); f.addEventListener("change", drawCard); hd.addEventListener("input", redrawCard);
+  logo.onload = drawCard; (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(drawCard); drawCard();
+  const fname = () => "rate-card" + (hd.value.trim() ? "-" + hd.value.trim().replace(/[^A-Za-z0-9_.]/g, "") : "") + ".png";
+  $("#dl").addEventListener("click", () => {
+    drawCard(); cv.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fname(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, "image/png");
+    track("ratecard_download");
+  });
+  const sh = $("#sh");
+  cv.toBlob((b) => { try { if (navigator.canShare && navigator.canShare({ files: [new File([b], "x.png", { type: "image/png" })] })) sh.hidden = false; } catch (e) {} });
+  sh.addEventListener("click", () => {
+    drawCard(); cv.toBlob((b) => {
+      navigator.share({ files: [new File([b], fname(), { type: "image/png" })], title: "My rate card", text: "My rates as a creator. Work out yours at brandzy.app/rate" }).catch(() => {});
+    }, "image/png");
+    track("ratecard_share");
+  });
   $("#copy").addEventListener("click", () => {
     const r = calc(); if (!r) return;
     const line = "My rate for one " + NAMES[r.fmt].replace(" (per frame)", "") + " is " + inr(r.quote) + ", based on my average of " +

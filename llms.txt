@@ -58,7 +58,8 @@ Brandzy is a Stan Store alternative for creators in India. Stan Store, Linktree 
 
 ## Free tools (no sign-up, run in the browser)
 - [Free tools for creators](https://brandzy.app/tools/): all of Brandzy's free creator tools
-- [Brand deal rate calculator](https://brandzy.app/tools/brand-deal-rate-calculator): how much to charge a brand for an Instagram reel, story or YouTube video in India, in rupees, from average views, niche, engagement and usage rights
+- [Brand deal rate calculator](https://brandzy.app/tools/brand-deal-rate-calculator): how much to charge a brand for an Instagram reel, story or YouTube video in India, in rupees, from average views, niche, engagement and usage rights, with a shareable story card of your rates
+- [Switch from Linktree](https://brandzy.app/tools/switch-from-linktree): paste a Linktree page to preview its links on a Brandzy page and see what per-sale commission costs you in a year
 - [Influencer invoice generator](https://brandzy.app/tools/influencer-invoice-generator): GST invoice (IGST or CGST + SGST) for brand deals with PAN, amount in words and UPI details, saved as PDF
 - [Media kit maker](https://brandzy.app/tools/media-kit-maker): one-page influencer media kit with stats, audience, rates and past brands, saved as PDF
 - [UPI QR code generator](https://brandzy.app/tools/upi-qr-code-generator): UPI QR code and pay link with name, fixed amount and note
