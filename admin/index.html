@@ -293,7 +293,12 @@ async function overview() {
         ${stat("Trial ended, not paid", num(o.expired), "")}
         ${stat("All creators", num(o.creators), `${o.published} pages published`)}
         ${stat("Sign-ups", num(o.signups7), `last 7 days · ${o.signups30} in 30 days`)}
-        ${stat("Emails sent today", num(o.emailsToday), `of 100 a day on Resend Free · ${num(o.emailsMonth)} this month (3,000 limit)`)}
+        ${stat("Resend emails today", num(o.emailsToday), `of 100 a day on Resend Free · ${num(o.emailsMonth)} this month (3,000 limit)`)}
+        ${(o.emailProviders || []).filter((p) => p.provider !== "resend" || p.sentMonth || p.failedMonth).map((p) => stat(
+          ({ brevo: "Brevo emails today", mailjet: "Mailjet emails today", resend: "Marketing via Resend today" })[p.provider],
+          num(p.sentToday),
+          ({ brevo: "of 300 a day", mailjet: "of 200 a day · 6,000 a month", resend: "broadcasts that overflowed" })[p.provider] +
+            ` · ${num(p.sentMonth)} this month` + (p.failedToday ? ` · ${num(p.failedToday)} FAILED today` : (p.failedMonth ? ` · ${num(p.failedMonth)} failed this month` : "")))).join("")}
       </div>
       <div class="two section">
         <div class="card">
