@@ -124,6 +124,7 @@ pre { white-space: pre-wrap; font-size: 12px; color: var(--dim); }
         <button data-tab="overview" class="on">Overview</button>
         <button data-tab="creators">Creators</button>
         <button data-tab="payments">Payments</button>
+        <button data-tab="feedback">Feedback <span id="fbBadge" class="pill trial hidden"></span></button>
         <button data-tab="settings">Settings</button>
         <button data-tab="audit">Activity log</button>
       </nav>
@@ -241,6 +242,7 @@ async function enter() {
     $("mfa").classList.add("hidden");
     $("shell").classList.remove("hidden");
     go(location.hash.slice(1) || "overview");
+    refreshFeedbackBadge();
   } catch (e) {
     if (e.mfa) return;
     await sb.auth.signOut();
@@ -264,7 +266,7 @@ function go(route, push = true) {
   const [tab, arg] = route.split("/");
   if (push && location.hash.slice(1) !== route) { location.hash = route; return; }
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === tab));
-  const pages = { overview, creators, creator: () => creatorPage(arg), payments, settings, audit };
+  const pages = { overview, creators, creator: () => creatorPage(arg), payments, feedback, settings, audit };
   (pages[tab] || overview)();
 }
 
@@ -498,6 +500,7 @@ function describe(r) {
   const d = r.details || {};
   if (r.action === "set_plan") return `${d.from?.tier ?? "FREE"} → ${d.to?.tier}${d.to?.paid_until ? " until " + date(d.to.paid_until) : ""}${d.note ? "\n" + d.note : ""}`;
   if (r.action === "extend_trial") return `+${d.days} days, now ends ${date(d.to)}`;
+  if (r.action === "feedback_update") return `${d.status}${d.replied ? ", replied" : ""}`;
   if (r.action === "update_settings") return Object.entries(d.to ?? {}).map(([k, v]) => `${k}: ${d.from?.[k]} → ${v}`).join("\n");
   return "";
 }
@@ -523,6 +526,66 @@ async function payments() {
         ${checkoutsTable(r.checkouts)}</div>`;
     $("prev").onclick = () => { payPage--; payments(); };
     $("next").onclick = () => { payPage++; payments(); };
+  } catch (e) { failed(e); }
+}
+
+// ---------- Feedback ----------
+// Suggestions and problems creators send from Settings → Feedback & support (app and web app).
+// A reply typed here shows under their message in the app.
+let fbStatus = "new", fbPage = 0;
+const KIND = { suggestion: "Suggestion", problem: "Problem", other: "Other" };
+async function refreshFeedbackBadge() {
+  try {
+    const r = await api("feedback", { status: "new", page: 0 });
+    const b = $("fbBadge");
+    b.textContent = r.unread; b.classList.toggle("hidden", !r.unread);
+  } catch (_) { /* badge only */ }
+}
+async function feedback() {
+  loading();
+  try {
+    const r = await api("feedback", { status: fbStatus, page: fbPage });
+    const pages = Math.max(1, Math.ceil(r.total / r.pageSize));
+    const tab = (v, label) => `<button class="btn ${fbStatus === v ? "primary" : ""}" data-fb="${v}">${label}</button>`;
+    view.innerHTML = `
+      <h2>Feedback</h2>
+      <div class="row" style="gap:8px;margin-bottom:12px">${tab("new", `New (${num(r.unread)})`)}${tab("seen", "Seen")}${tab("done", "Done")}${tab("", "All")}</div>
+      ${r.rows.length ? r.rows.map((f) => `
+        <div class="card section" data-id="${esc(f.id)}">
+          <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div><span class="pill ${f.kind === "problem" ? "expired" : f.kind === "suggestion" ? "growth" : ""}">${esc(KIND[f.kind] || f.kind)}</span>
+              <b style="margin-left:6px">${f.creators ? `<a href="#creator/${esc(f.creator_id)}">@${esc(f.creators.username)}</a>` : "Unknown creator"}</b>
+              <span class="muted">${esc(f.creators?.email || "")}</span></div>
+            <span class="muted">${esc(dateTime(f.created_at))} · ${esc(f.platform || "?")} ${esc(f.app_version || "")} · ${pill(f.status)}</span>
+          </div>
+          <p style="white-space:pre-wrap;margin:10px 0">${esc(f.message)}</p>
+          <label class="muted" style="font-size:12px">Reply (the creator sees this in the app)</label>
+          <textarea rows="2" style="width:100%;box-sizing:border-box;margin:4px 0 8px;padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--card)">${esc(f.reply)}</textarea>
+          <div class="row" style="gap:8px">
+            <button class="btn" data-act="seen">Mark seen</button>
+            <button class="btn primary" data-act="done">Save reply &amp; mark done</button>
+            ${f.creators?.email ? `<a class="btn" href="mailto:${esc(f.creators.email)}?subject=${encodeURIComponent("About your Brandzy feedback")}">Email</a>` : ""}
+            <span class="fbMsg"></span>
+          </div>
+        </div>`).join("") : `<div class="card"><p class="muted">Nothing here.</p></div>`}
+      <div class="row" style="margin-top:10px;justify-content:flex-end">
+        <button class="btn" id="fbPrev" ${fbPage === 0 ? "disabled" : ""}>Previous</button>
+        <span class="muted">Page ${fbPage + 1} of ${pages}</span>
+        <button class="btn" id="fbNext" ${fbPage + 1 >= pages ? "disabled" : ""}>Next</button>
+      </div>`;
+    view.querySelectorAll("[data-fb]").forEach((b) => b.onclick = () => { fbStatus = b.dataset.fb; fbPage = 0; feedback(); });
+    $("fbPrev").onclick = () => { fbPage--; feedback(); };
+    $("fbNext").onclick = () => { fbPage++; feedback(); };
+    view.querySelectorAll("[data-act]").forEach((b) => b.onclick = async () => {
+      const card = b.closest("[data-id]"); const msg = card.querySelector(".fbMsg");
+      try {
+        const params = { id: card.dataset.id, status: b.dataset.act };
+        if (b.dataset.act === "done") params.reply = card.querySelector("textarea").value;
+        await api("update_feedback", params);
+        msg.className = "fbMsg ok"; msg.textContent = "Saved.";
+        refreshFeedbackBadge();
+      } catch (e) { msg.className = "fbMsg err"; msg.textContent = e.message; }
+    });
   } catch (e) { failed(e); }
 }
 
