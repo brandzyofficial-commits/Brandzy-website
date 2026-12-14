@@ -49,7 +49,7 @@ export async function onRequest(context) {
     }
 
     const [products, stats, deals] = await Promise.all([
-      rest(`public_products?creator_id=eq.${creator.id}&is_active=eq.true&order=sort_order.asc,created_at.desc&select=title,description,type,price,currency,price_usd,billing_period`).catch(() => []),
+      rest(`public_products?creator_id=eq.${creator.id}&is_active=eq.true&order=sort_order.asc,created_at.desc&select=title,description,type,price,currency,price_usd,billing_period,file_url`).catch(() => []),
       rest(`social_stats?creator_id=eq.${creator.id}&select=platform,handle,follower_count`).catch(() => []),
       creator.show_past_deals
         ? rest(`public_deals?creator_id=eq.${creator.id}&order=created_at.desc&select=brand_name`).catch(() => [])
@@ -195,7 +195,10 @@ function productPrice(p) {
   return [main, usd].filter(Boolean).join(" · ") + per;
 }
 
-function renderPage(c, products, stats, deals, query) {
+function renderPage(c, allProducts, stats, deals, query) {
+  // "link" rows are the creator's link buttons (YouTube, Pinterest...), not things for sale.
+  const links = allProducts.filter((p) => p.type === "link" && /^https?:\/\//i.test(p.file_url || ""));
+  const products = allProducts.filter((p) => p.type !== "link");
   const username = c.username;
   const name = (c.name || "").trim() || username;
   // Buttons carry ?src= / ?utm_source= / ?ref= on to the store, where its analytics read them.
@@ -217,7 +220,7 @@ function renderPage(c, products, stats, deals, query) {
   if (products.length) descBits.push(`Shop ${products.length} product${products.length > 1 ? "s" : ""}: ${products.slice(0, 3).map((p) => p.title).join(", ")}.`);
   const description = clip(descBits.join(" "), 158);
 
-  const thin = !c.bio && !c.pitch_tagline && !products.length && !statsShown.length;
+  const thin = !c.bio && !c.pitch_tagline && !products.length && !links.length && !statsShown.length;
   const robots = NOINDEX_USERNAMES.has(username.toLowerCase()) || thin ? "noindex, follow" : "index, follow, max-image-preview:large";
 
   const rates = c.show_rate_card
@@ -324,6 +327,10 @@ function renderPage(c, products, stats, deals, query) {
   .products .price { font-weight: 800; color: var(--text); white-space: nowrap; }
   .products .kind { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--brand-dark); }
   .products p { margin: 6px 0 0; font-size: 15px; }
+  .links { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+  .links li { margin: 0; }
+  .links a { display: block; border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; font-weight: 700; color: var(--text); text-decoration: none; text-align: center; }
+  .links a:hover { border-color: var(--brand); }
   .brands { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 10px 0; padding: 0; }
   .brands li { background: var(--bg-soft); border-radius: 999px; padding: 6px 14px; margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
   @media (max-width: 400px) { .nav-links .btn { padding: 8px 12px; font-size: 13px; } .logo { font-size: 17px; } }
@@ -373,6 +380,13 @@ function renderPage(c, products, stats, deals, query) {
     <a class="btn" href="${esc(appUrl)}">${products.length ? "Open the store" : "Open the full page"}</a>
     ${c.show_rate_card || brands.length ? `<a class="btn btn-ghost" href="${esc(appUrl)}">Work with ${esc(name.split(" ")[0])}</a>` : ""}
   </div>
+
+  ${links.length
+    ? `<h2>Links</h2>
+  <ul class="links">
+    ${links.slice(0, 30).map((l) => `<li><a href="${esc(l.file_url)}" target="_blank" rel="nofollow noopener ugc">${esc(l.title)}</a></li>`).join("\n    ")}
+  </ul>`
+    : ""}
 
   ${products.length
     ? `<h2>Products by ${esc(name)}</h2>
