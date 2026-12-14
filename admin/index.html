@@ -297,7 +297,7 @@ async function overview() {
         ${(o.emailProviders || []).filter((p) => p.provider !== "resend" || p.sentMonth || p.failedMonth).map((p) => stat(
           ({ brevo: "Brevo emails today", mailjet: "Mailjet emails today", resend: "Marketing via Resend today" })[p.provider],
           num(p.sentToday),
-          ({ brevo: "of 300 a day", mailjet: "of 200 a day · 6,000 a month", resend: "broadcasts that overflowed" })[p.provider] +
+          ({ brevo: "of 300 a day", mailjet: "of 200 a day · 6,000 a month", resend: "broadcasts and automations" })[p.provider] +
             ` · ${num(p.sentMonth)} this month` + (p.failedToday ? ` · ${num(p.failedToday)} FAILED today` : (p.failedMonth ? ` · ${num(p.failedMonth)} failed this month` : "")))).join("")}
       </div>
       <div class="two section">
