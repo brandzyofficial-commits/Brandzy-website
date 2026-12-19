@@ -23,7 +23,7 @@ const CREATOR_COLUMNS =
   "avatar_url,show_past_deals";
 
 // Accounts made for Google Play and Meta app review: real pages, but not for search results.
-const NOINDEX_USERNAMES = new Set(["metareview", "metareviewdemo", "playreview"]);
+export const NOINDEX_USERNAMES = new Set(["metareview", "metareviewdemo", "playreview"]);
 
 const USERNAME_RE = /^[a-z0-9_.-]{2,40}$/i;
 const FILE_LIKE_RE = /\.(html?|php|xml|txt|json|js|css|png|jpe?g|gif|svg|ico|webp|map|wasm|env|zip)$/i;
@@ -74,7 +74,7 @@ export async function onRequest(context) {
   }
 }
 
-async function rest(path) {
+export async function rest(path) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
     cf: { cacheTtl: 120, cacheEverything: true },
@@ -137,7 +137,7 @@ export function sourceQuery(url) {
 
 // ---------- rendering ----------
 
-function esc(s) {
+export function esc(s) {
   return String(s ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -147,7 +147,7 @@ function esc(s) {
 }
 const xmlEscape = esc;
 
-function jsonLd(obj) {
+export function jsonLd(obj) {
   // Keep "</script>" (and friends) from ending the block early.
   return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/&/g, "\\u0026");
 }
@@ -158,7 +158,7 @@ function clip(s, n) {
 }
 
 const SYMBOLS = { INR: "₹", USD: "$", EUR: "€", GBP: "£", AED: "AED ", SGD: "S$", AUD: "A$", CAD: "C$" };
-function money(amount, currency) {
+export function money(amount, currency) {
   const n = Number(amount);
   if (!isFinite(n) || n <= 0) return "";
   const cur = String(currency || "INR").toUpperCase();
@@ -167,7 +167,7 @@ function money(amount, currency) {
   return (SYMBOLS[cur] ?? cur + " ") + num;
 }
 
-function followers(n) {
+export function followers(n) {
   n = Number(n) || 0;
   if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M";
   if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, "") + "K";
@@ -353,6 +353,7 @@ function renderPage(c, allProducts, stats, deals, query) {
   <nav>
     <a class="logo" href="/"><img src="/assets/logo-mark.png" alt="" />Brandzy</a>
     <div class="nav-links">
+      <a class="hide-sm" href="/creators">Find creators</a>
       <a class="hide-sm" href="/pricing">Pricing</a>
       <a class="btn" href="/get?utm_source=creator_page&amp;utm_medium=header" style="white-space:nowrap">Get the app</a>
     </div>
@@ -429,6 +430,7 @@ function renderPage(c, allProducts, stats, deals, query) {
   <div class="footer-wrap">
     <span>© Brandzy</span>
     <a href="/">Home</a>
+    <a href="/creators">Find creators</a>
     <a href="/pricing">Pricing</a>
     <a href="/linktree-alternative">Linktree alternative</a>
     <a href="/stan-store-alternative">Stan Store alternative</a>

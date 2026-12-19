@@ -56,6 +56,9 @@ Brandzy is a Stan Store alternative for creators in India. Stan Store, Linktree 
 - [Affiliate picks and collections](https://brandzy.app/features/affiliate-picks)
 - [Instagram post, story and carousel templates](https://brandzy.app/features/instagram-post-templates)
 
+## For brands
+- [Creator directory](https://brandzy.app/creators): browse creators who run their page on Brandzy by niche, city and platform, see their audience and starting rates, and send an inquiry straight to the creator; free to contact, no sign-up. Pages per niche (e.g. /creators/tech) and per city (/creators/city/<city>).
+
 ## Free tools (no sign-up, run in the browser)
 - [Free tools for creators](https://brandzy.app/tools/): all of Brandzy's free creator tools
 - [Brand deal rate calculator](https://brandzy.app/tools/brand-deal-rate-calculator): how much to charge a brand for an Instagram reel, story or YouTube video in India, in rupees, from average views, niche, engagement and usage rights, with a shareable story card of your rates

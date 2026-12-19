@@ -33,3 +33,4 @@ Disallow: /autopost/
 
 Sitemap: https://brandzy.app/sitemap.xml
 Sitemap: https://brandzy.app/sitemap-creators.xml
+Sitemap: https://brandzy.app/creators/sitemap.xml
