@@ -10,6 +10,7 @@ Disallow: /pay.html
 Disallow: /pay
 Disallow: /admin/
 Disallow: /autopost/
+Disallow: /get
 
 # AI search and assistant crawlers: same rules, named so they're explicitly welcome.
 User-agent: GPTBot
@@ -30,6 +31,7 @@ Disallow: /pay.html
 Disallow: /pay
 Disallow: /admin/
 Disallow: /autopost/
+Disallow: /get
 
 Sitemap: https://brandzy.app/sitemap.xml
 Sitemap: https://brandzy.app/sitemap-creators.xml
