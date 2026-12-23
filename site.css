@@ -121,4 +121,12 @@
 .bz-revw b { display: block; font-size: 16px; color: var(--bz-text); }
 .bz-revw a { color: var(--bz-brand-dark); font-weight: 600; text-decoration: none; font-size: 14.5px; }
 .bz-revw small { display: block; margin-top: 3px; font-size: 13px; color: #64748b; }
-@media (max-width: 760px) { .bz-revs { grid-template-columns: minmax(0, 1fr); } }
+.bz-vid { margin: 0 auto 32px; }
+.bz-vid video { box-shadow: 0 20px 50px -24px rgba(0, 0, 0, .35); }
+/* Phones: reviews side by side in a row you swipe. */
+@media (max-width: 760px) {
+  .bz-vid video { border-radius: 16px; }
+  .bz-revs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; margin-inline: -16px; padding: 0 16px 12px; }
+  .bz-revw { flex: 0 0 84%; scroll-snap-align: start; padding: 20px; }
+  .bz-revw blockquote { font-size: 15.5px; line-height: 1.6; }
+}
