@@ -1,6 +1,6 @@
 # Brandzy
 
-> Brandzy is a link in bio and Instagram Auto DM app for independent creators and influencers, built in India. One shareable link holds a creator storefront with UPI checkout, a live media kit and brand deal tools (deals, invoices, a client CRM and deliverables), and Instagram Auto DM sends that link by DM when someone comments or messages a keyword. It is a flat monthly price, paid in packs of 1-12 months (once or on auto-renew), with a 7-day free trial and no commission on creator earnings.
+> Brandzy is a link in bio and Instagram Auto DM app for independent creators and influencers, built in India. One shareable link holds a creator storefront with UPI checkout, a live media kit and brand deal tools (deals, invoices, a client CRM and deliverables), Instagram Auto DM sends that link by DM when someone comments or messages a keyword, and Instagram autoposting publishes scheduled Reels, posts, carousels and Stories. It is a flat monthly price, paid in packs of 1-12 months (once or on auto-renew), with a 7-day free trial and no commission on creator earnings.
 
 Brandzy is managed by Tharun Tech Solutions, a sole proprietorship based in Hanamkonda, Warangal, Telangana, India. Contact: info@brandzy.app, +91 63009 67265.
 
@@ -15,17 +15,18 @@ Brandzy is managed by Tharun Tech Solutions, a sole proprietorship based in Hana
 - Creator storefront with 17 product categories: digital downloads, e-books and guides, online courses, templates, presets and filters, music and audio, art and wallpapers, bundles, 1:1 coaching calls, consultations, workshops and webinars, memberships and communities, services, physical products and merch, affiliate links, and other. Built-in UPI checkout pays the creator directly; orders land in the dashboard.
 - 1:1 call bookings: buyers pick a slot, the booking lands in the creator's Google Calendar with a Google Meet link.
 - Monthly memberships, store themes (the store in the creator's own colours or a preset theme) and store analytics (visits, clicks, sales).
-- Instagram post and story templates: 10 designs (launch, tips, quote, free guide, sale, testimonial and more) in 1:1, 4:5 and 9:16, in the store's colours, saved as 1080px images; plus a carousel maker (5, 7 or 10 slides at 1080×1350 in the store's colours, saved as images).
+- Instagram post and story templates: 10 designs (launch, tips, quote, free guide, sale, testimonial and more) in 1:1, 4:5 and 9:16, in the store's colours, saved as 1080px images; plus a carousel maker (5, 7 or 10 slides at 1080×1350 in the store's colours, saved as images or scheduled to post).
 - Course builder and email list on every plan; email broadcasts and email automations (welcome series, after-purchase follow-ups) on Pro.
 - Instagram Auto DM: sends a creator's link by DM when someone comments or messages a keyword (10 active rules on Growth, unlimited on Pro; any rule can be followers only).
+- Instagram autoposting (post scheduler): creators schedule Reels, photo posts, carousels (2-10 items) and Stories, and Brandzy publishes them at the chosen time through the official Instagram API (posting permission approved by Meta in December 2026). 30 scheduled posts a month on Growth, unlimited on Pro. Trial Reels supported; videos MP4 or MOV up to 50 MB; needs an Instagram professional account.
 - Instagram Inbox: everyone who comments an Auto DM keyword or DMs the creator appears in one list with their conversation, sorted into New, Talking, Bought and Not now, with unread counts and private notes. Replies can be sent from Brandzy within Instagram's 24-hour window. Messages are kept for 90 days.
 - Verified stats on Pro: YouTube and Instagram numbers sync daily and show a "Verified" badge on the media kit.
 - Works in any web browser on phone or desktop. The Android app is on Google Play (https://play.google.com/store/apps/details?id=com.brandzy.app, same account and plan); on iPhone, Brandzy for iPhone installs from Safari in about 10 seconds with no App Store download (https://brandzy.app/iphone). A native App Store version is on the way.
 
 ## Pricing
 - One 7-day free trial per creator with every Pro feature; nothing is charged automatically.
-- Growth: ₹999/month in India, US$12/month outside India. Store with UPI checkout, courses, media kit, brand deals, CRM, invoices, email list, 10 Auto DM rules.
-- Pro: ₹1,999/month in India, US$24/month outside India. Everything in Growth plus email broadcasts and automations, unlimited Auto DM rules, verified YouTube and Instagram stats, and priority support; advanced analytics, team seats and custom domains are coming soon.
+- Growth: ₹999/month in India, US$12/month outside India. Store with UPI checkout, courses, media kit, brand deals, CRM, invoices, email list, 10 Auto DM rules, 30 scheduled Instagram posts a month.
+- Pro: ₹1,999/month in India, US$24/month outside India. Everything in Growth plus email broadcasts and automations, unlimited Auto DM rules, unlimited Instagram autoposting, verified YouTube and Instagram stats, and priority support; advanced analytics, team seats and custom domains are coming soon.
 - No transaction fee or commission: payments from brands and customers go directly to the creator.
 - Indian creators pay in packs of 1, 3, 6 or 12 months (12 months costs the same as 10): once through Cashfree Payments (UPI, cards, net banking), or on auto-renew through Razorpay (UPI Autopay or card), which can be turned off any time. Creators outside India pay in US dollars by card through Razorpay, once or on auto-renew. 14-day refund window on every charge.
 
@@ -46,6 +47,7 @@ Brandzy is a Stan Store alternative for creators in India. Stan Store, Linktree 
 - [All features](https://brandzy.app/features/)
 - [Link-in-bio store with UPI checkout](https://brandzy.app/features/link-in-bio-store)
 - [Instagram Auto DM](https://brandzy.app/features/instagram-auto-dm)
+- [Instagram autoposting: schedule Reels, posts, carousels and Stories](https://brandzy.app/features/instagram-post-scheduler)
 - [Instagram Inbox and lead pipeline](https://brandzy.app/features/instagram-inbox)
 - [Live media kit](https://brandzy.app/features/media-kit)
 - [Brand deal manager and CRM](https://brandzy.app/features/brand-deal-manager)
