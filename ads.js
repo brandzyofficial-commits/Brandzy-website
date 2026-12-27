@@ -9,7 +9,7 @@
    Ad links must carry: utm_source=meta_ads or google_ads, utm_medium=paid, utm_campaign=<name>. */
 (function () {
   var CONFIG = {
-    metaPixel: '',                                   // Meta Events Manager, digits only
+    metaPixel: '1481619190626737',                   // Meta Events Manager, digits only
     googleAds: '',                                   // Google Ads, AW-123456789
     googleLabels: { signup: '', trial: '', purchase: '' } // conversion labels from Google Ads
   };
