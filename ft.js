@@ -25,3 +25,11 @@
     if (!old || stale || (!known(old) && known(now)) || (now.ref && !old.ref)) localStorage.setItem('bz_ft', JSON.stringify(now));
   } catch (e) {}
 })();
+
+/* Brandzy's own ad measurement (see ads.js). Marketing pages only: never in the app, checkout or creators' pages. */
+(function () {
+  if (/^\/app(\/|$)/.test(location.pathname)) return;
+  var s = document.createElement('script');
+  s.src = '/ads.js';
+  document.head.appendChild(s);
+})();

@@ -12,6 +12,9 @@
   Cache-Control: no-store
   Referrer-Policy: no-referrer
 
+/ads-event
+  X-Robots-Tag: noindex, nofollow
+
 /app/*
   X-Robots-Tag: noindex
 
