@@ -76,7 +76,52 @@
                 observer.disconnect();
             }
         }).observe(document.getElementById('composeApplication'), { childList: true, subtree: true });
-        setTimeout(function () { bootStuck('This is taking longer than usual.'); }, 25000);
+        // Slow connection: say so, and hold back the Reload button, which would throw away the part
+        // already downloaded.
+        setTimeout(function () {
+            var text = document.getElementById('bootText');
+            if (text && !androidReturnLink && document.getElementById('bootLoader').className !== 'stuck')
+                text.textContent = 'Slow connection. Still loading, please keep this page open…';
+        }, 10000);
+        setTimeout(function () { bootStuck('This is taking longer than usual.'); }, 120000);
+        // The app's two big .wasm files: when the connection drops midway, try that file again
+        // (waiting to be back online) instead of failing the whole page. Finished files stay cached.
+        (function () {
+            var realFetch = window.fetch, realStream = WebAssembly.instantiateStreaming;
+            if (!realStream) return;
+            var from = new WeakMap(), tries = 0;
+            function pause() {
+                return new Promise(function (next) {
+                    setTimeout(function () {
+                        if (navigator.onLine !== false) return next();
+                        window.addEventListener('online', function () { next(); }, { once: true });
+                    }, 1500);
+                });
+            }
+            function load(url, options) {
+                return realFetch.call(window, url, options).then(function (response) {
+                    if (!response.ok) throw new TypeError('HTTP ' + response.status);
+                    from.set(response, [url, options]);
+                    return response;
+                }).catch(function (error) {
+                    if (++tries > 6) throw error;
+                    // 'reload': never settle for a cached error page.
+                    return pause().then(function () { return load(url, Object.assign({}, options, { cache: 'reload' })); });
+                });
+            }
+            window.fetch = function (url, options) {
+                return /\.wasm$/.test(String((url && url.url) || url)) ? load(url, options) : realFetch.apply(window, arguments);
+            };
+            WebAssembly.instantiateStreaming = function start(source, imports) {
+                return Promise.resolve(source).then(function (response) {
+                    return realStream.call(WebAssembly, response, imports).catch(function (error) {
+                        var again = from.get(response);
+                        if (!again || error instanceof WebAssembly.LinkError || error instanceof WebAssembly.RuntimeError || ++tries > 6) throw error;
+                        return pause().then(function () { return start(load(again[0], again[1]), imports); });
+                    });
+                });
+            };
+        })();
         window.addEventListener('error', function (e) {
             console.error('GLOBAL ERROR', e.error || e.message);
         });
@@ -90,7 +135,7 @@
     <!-- composeApp.js names the current .wasm files, so revalidate it before running it: a copy
          cached before an update would ask for .wasm files the update removed (blank page). -->
     <script>
-        if (!androidReturnLink) fetch('composeApp.js', { cache: 'no-cache' }).catch(function () {}).then(function () {
+        if (!androidReturnLink) fetch('composeApp.js', { cache: 'no-cache' }).then(function (r) { return r.blob(); }).catch(function () {}).then(function () {
             var script = document.createElement('script');
             script.src = 'composeApp.js';
             script.onerror = function () { bootStuck("Brandzy couldn't load. Check your connection and reload."); };

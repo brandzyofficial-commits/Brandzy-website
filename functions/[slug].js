@@ -48,8 +48,9 @@ export async function onRequest(context) {
       return Response.redirect(`${SITE}/${encodeURIComponent(creator.username)}`, 301);
     }
 
+    let productsMissing = false;
     const [products, stats, deals] = await Promise.all([
-      rest(`public_products?creator_id=eq.${creator.id}&is_active=eq.true&order=sort_order.asc,created_at.desc&select=title,description,type,price,currency,price_usd,billing_period,file_url`).catch(() => []),
+      rest(`public_products?creator_id=eq.${creator.id}&is_active=eq.true&order=sort_order.asc,created_at.desc&select=title,description,type,price,currency,price_usd,billing_period,file_url`).catch(() => { productsMissing = true; return []; }),
       rest(`social_stats?creator_id=eq.${creator.id}&select=platform,handle,follower_count`).catch(() => []),
       creator.show_past_deals
         ? rest(`public_deals?creator_id=eq.${creator.id}&order=created_at.desc&select=brand_name`).catch(() => [])
@@ -61,7 +62,8 @@ export async function onRequest(context) {
       status: 200,
       headers: {
         "Content-Type": "text/html; charset=utf-8",
-        "Cache-Control": "public, max-age=300, s-maxage=600",
+        // A page whose products failed to load looks like an empty store: never keep that copy.
+        "Cache-Control": productsMissing ? "no-store" : "public, max-age=300, s-maxage=600",
         "X-Content-Type-Options": "nosniff",
       },
     });

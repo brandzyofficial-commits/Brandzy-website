@@ -28,3 +28,7 @@
 
 /app/composeApp.js
   Cache-Control: no-cache
+
+# Named after their content, so a new version is a new file: keep them, 5 MB is a lot on mobile data.
+/app/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
